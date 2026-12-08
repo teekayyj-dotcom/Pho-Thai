@@ -1,0 +1,20 @@
+/* Map steam trail — architecture §7.5 / §6.8: steam ribbons with a steam-shadow underlay. */
+.steam-trail path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.steam-trail .trail-shadow {
+  stroke: var(--color-steam-shadow);
+  stroke-opacity: 0.85;
+  stroke-width: calc(5.5px / var(--cam-k, 1));
+}
+.steam-trail .trail-main {
+  stroke: var(--color-steam);
+  stroke-width: calc(3px / var(--cam-k, 1));
+}
+.steam-trail .trail-strand {
+  stroke: var(--color-steam);
+  stroke-opacity: 0.9;
+  stroke-width: calc(1.1px / var(--cam-k, 1));
+}

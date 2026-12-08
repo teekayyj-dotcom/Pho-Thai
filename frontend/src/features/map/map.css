@@ -1,0 +1,192 @@
+/* Watercolor map styling — docs/architecture.md §6.8. Tokens only; no filters on province paths. */
+
+.vn-map {
+  --cam-k: 1;
+  font-family: var(--font-sans);
+}
+
+.vn-map svg {
+  overflow: hidden;
+}
+
+.vn-map .sea-stop-a { stop-color: var(--color-jade-wash); stop-opacity: 0.55; }
+.vn-map .sea-stop-b { stop-color: var(--color-paper); stop-opacity: 0; }
+.vn-map .halo-stop-a { stop-color: var(--color-jade-wash); stop-opacity: 0.55; }
+.vn-map .halo-stop-b { stop-color: var(--color-jade-wash); stop-opacity: 0; }
+
+/* Soft pigment bleed along the coast: two wide translucent strokes (cheap; no feTurbulence per path). */
+.vn-map .coast-wash {
+  fill: none;
+  stroke: var(--color-jade-wash);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-opacity: 0.32;
+  stroke-width: calc(12px / var(--cam-k));
+}
+.vn-map .coast-wash-wide {
+  fill: none;
+  stroke: var(--color-jade-wash);
+  stroke-linejoin: round;
+  stroke-opacity: 0.16;
+  stroke-width: calc(34px / var(--cam-k));
+}
+
+.vn-map .province {
+  fill: var(--color-paper-deep);
+  stroke: var(--color-ink);
+  stroke-opacity: 0.25;
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.6s var(--ease-silk), stroke-opacity 0.3s ease;
+  outline: none;
+}
+.vn-map .province[data-dish] {
+  fill: color-mix(in oklab, var(--color-broth) 30%, var(--color-paper-deep));
+}
+.vn-map .province[data-state='active'] {
+  fill: color-mix(in oklab, var(--color-broth) 60%, var(--color-paper-deep));
+  stroke: var(--accent, var(--color-copper));
+  stroke-opacity: 0.9;
+  stroke-width: 1.2px;
+  transition: fill 1.6s var(--ease-silk), stroke-opacity 0.6s ease;
+}
+.vn-map .province[data-interactive] {
+  cursor: pointer;
+}
+.vn-map .province[data-hover] {
+  fill: color-mix(in oklab, var(--color-jade-wash) 45%, var(--color-paper-deep));
+  stroke-opacity: 0.6;
+}
+.vn-map .province[data-dish][data-hover] {
+  fill: color-mix(in oklab, var(--color-broth) 45%, var(--color-jade-wash) 20%);
+}
+.vn-map .province[aria-pressed='true'] {
+  fill: color-mix(in oklab, var(--color-broth) 62%, var(--color-paper-deep));
+  stroke: var(--color-jade-deep);
+  stroke-opacity: 1;
+  stroke-width: 1.6px;
+}
+
+.vn-map .focus-ring {
+  fill: none;
+  stroke: var(--color-jade-deep);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.vn-map .focus-ring-halo {
+  fill: none;
+  stroke: var(--color-steam);
+  stroke-width: 6px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.vn-map .coastline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.6;
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.vn-map .coastline-copper {
+  fill: none;
+  stroke: var(--color-copper);
+  stroke-opacity: 0.4;
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+  transform: translate(calc(0.8px / var(--cam-k)), calc(0.9px / var(--cam-k)));
+  pointer-events: none;
+}
+
+/* Archipelagos: always drawn, sub-pixel islands kept visible by a non-scaling outline + halo + dot. */
+.vn-map .archipelago {
+  fill: var(--color-ink);
+  fill-opacity: 0.85;
+  stroke: var(--color-ink);
+  stroke-width: 0.9px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+.vn-map .archipelago[data-hover],
+.vn-map .archipelago[data-state='active'] {
+  fill: var(--color-jade-deep);
+  stroke: var(--color-jade-deep);
+}
+.vn-map .arch-dot {
+  fill: var(--color-jade-deep);
+}
+.vn-map .inset-frame {
+  fill: var(--color-paper);
+  fill-opacity: 0.9;
+  stroke: var(--color-jade-deep);
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+}
+.vn-map .inset-frame[data-hover],
+.vn-map .inset-frame[data-state='active'] {
+  stroke-width: 1.6px;
+}
+.vn-map .corner-insets {
+  transition: opacity 0.5s ease;
+}
+
+.vn-map .map-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-jade-deep);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.vn-map .map-label-sub {
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: var(--color-ink-soft);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.vn-map .sea-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(13px, 1.4vw, 18px);
+  letter-spacing: 0.04em;
+  fill: var(--color-jade-deep);
+  fill-opacity: 0.85;
+}
+.vn-map .pin-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+:root:lang(th) .vn-map .sea-label,
+:root:lang(th) .vn-map .map-label,
+:root:lang(th) .vn-map .map-label-sub {
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* Dewdrop pins (shared <Dewdrop> from features/steam) */
+.vn-map [data-pin-state='idle'] { opacity: 0.8; }
+
+.vn-map .geo-inset,
+.vn-map .arch-label {
+  transition: opacity 0.4s ease;
+}
+.vn-map[data-corner='on'] .geo-inset,
+.vn-map[data-corner='on'] .arch-label {
+  opacity: 0;
+}
+.vn-map[data-layout='portrait'] .sea-label {
+  font-size: 11px;
+}
