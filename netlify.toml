@@ -1,0 +1,14 @@
+# The app lives in frontend/, not the repo root.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA fallback: let react-router (BrowserRouter) handle every path.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
