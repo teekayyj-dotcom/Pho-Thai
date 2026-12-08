@@ -1,0 +1,201 @@
+{
+  "pho-trang-kim": {
+    "name": "Phở Tráng Kìm",
+    "place": "<vi>Tráng Kìm</vi>, former <vi>Hà Giang</vi> province — now part of <vi>Tuyên Quang</vi> province",
+    "kicker": "Phở made with rice sheets poured and steamed by hand",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "craft — nghề",
+        "body": "[placeholder] The rice sheets are poured and steamed by hand (<vi>tráng bánh tay</vi>). A description of the method will follow after fact-checking."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở Tráng Kìm — artwork pending"
+    }
+  },
+  "pho-vit-quay-cao-bang": {
+    "name": "Phở vịt quay Cao Bằng",
+    "place": "<vi>Cao Bằng</vi> province",
+    "kicker": "Roast-duck phở from <vi>Cao Bằng</vi>",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "[placeholder] Notes on the noodles of this bowl will follow after fact-checking."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở vịt quay Cao Bằng — artwork pending"
+    }
+  },
+  "pho-hai-san-quang-ninh": {
+    "name": "Phở hải sản Quảng Ninh",
+    "place": "<vi>Quảng Ninh</vi> province",
+    "kicker": "[placeholder] Seafood phở from the <vi>Quảng Ninh</vi> coast — proposed, pending confirmation",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "[placeholder] Notes on the noodles of this bowl will follow after fact-checking."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở hải sản Quảng Ninh — artwork pending"
+    }
+  },
+  "pho-ha-noi": {
+    "name": "Phở Hà Nội",
+    "place": "<vi>Hà Nội</vi>",
+    "kicker": "The phở of the capital",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      },
+      {
+        "label": "heritage — di sản",
+        "body": "<vi>Phở Hà Nội</vi> and <vi>Phở Nam Định</vi> are listed as national intangible cultural heritage of Vietnam."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở Hà Nội — artwork pending"
+    }
+  },
+  "pho-cuon-truc-bach": {
+    "name": "Phở cuốn Trúc Bạch",
+    "place": "<vi>Trúc Bạch</vi>, <vi>Hà Nội</vi>",
+    "kicker": "Rolled phở of the <vi>Trúc Bạch</vi> area",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "[placeholder] Here the rice sheet is rolled rather than cut into noodles. Details will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở cuốn Trúc Bạch — artwork pending"
+    }
+  },
+  "pho-nam-dinh": {
+    "name": "Phở Nam Định",
+    "place": "<vi>Nam Định</vi> — now part of <vi>Ninh Bình</vi> province",
+    "kicker": "Phở in the <vi>Nam Định</vi> style",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      },
+      {
+        "label": "heritage — di sản",
+        "body": "<vi>Phở Hà Nội</vi> and <vi>Phở Nam Định</vi> are listed as national intangible cultural heritage of Vietnam."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở Nam Định — artwork pending"
+    }
+  },
+  "pho-hue": {
+    "name": "Phở Huế",
+    "place": "<vi>Huế</vi>",
+    "kicker": "[placeholder] Phở in <vi>Huế</vi>",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở Huế — artwork pending"
+    }
+  },
+  "pho-kho-pleiku": {
+    "name": "Phở khô Pleiku",
+    "place": "<vi>Pleiku</vi>, <vi>Gia Lai</vi> province",
+    "kicker": "“Dry” phở, with the broth served on the side",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "[placeholder] Notes on the noodles of this bowl will follow after fact-checking."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở khô Pleiku — artwork pending"
+    }
+  },
+  "pho-sai-gon": {
+    "name": "Phở Sài Gòn",
+    "place": "<vi>Sài Gòn</vi> — <vi>Hồ Chí Minh</vi> City",
+    "kicker": "Phở in the <vi>Sài Gòn</vi> style",
+    "lede": "[placeholder] A short introduction to this bowl will be written once its story has been checked against sources.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "[placeholder] Notes on the noodles of this bowl will follow after fact-checking."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "[placeholder] Notes on the broth will follow after fact-checking."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "[placeholder] Notes on the place and the people who cook this bowl will follow after fact-checking."
+      }
+    ],
+    "alt": {
+      "hero": "[placeholder] Watercolor illustration of Phở Sài Gòn — artwork pending"
+    }
+  }
+}
