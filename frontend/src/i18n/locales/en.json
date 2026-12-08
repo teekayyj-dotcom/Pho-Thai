@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Phở Việt — a journey of steam through Vietnam",
+    "description": "Follow the warm steam of the broth pot through the heritage regions of Vietnam, one bowl of phở at a time.",
+    "aboutTitle": "About & credits — Phở Việt"
+  },
+  "app": {
+    "name": "Phở Việt",
+    "tagline": "A journey of flavour through the heritage regions of Vietnam"
+  },
+  "brand": {
+    "wordmark": "Phở",
+    "line": "The Phở Journey",
+    "homeLabel": "Phở Việt — back to the start"
+  },
+  "gate": {
+    "title": "Choose your language",
+    "continue": "Continue"
+  },
+  "nav": {
+    "home": "Home",
+    "map": "Map",
+    "chapters": "Chapters",
+    "about": "About",
+    "changeLanguage": "Change language",
+    "skipToContent": "Skip to content",
+    "primary": "Main navigation"
+  },
+  "hero": {
+    "kicker": "Steam over Vietnam",
+    "title": "Phở",
+    "tagline": "Follow the warm steam of the broth pot as it drifts through the heritage regions of Vietnam — from the northern mountains to the southern delta.",
+    "scrollCue": "Scroll to begin"
+  },
+  "intro": {
+    "kicker": "The journey",
+    "statement": "Every bowl begins as a grain of rice. It becomes a silky ribbon of noodle, meets a broth simmered for hours, and rises as steam — carrying the flavour of one region to the next."
+  },
+  "outro": {
+    "kicker": "Where the steam settles",
+    "title": "One country, many bowls",
+    "body": "From the northern highlands to the southern delta, each region keeps its own way with rice, broth and herbs. The steam fades; the journey stays with you.",
+    "credits": "Credits & data sources",
+    "backToTop": "Back to the beginning"
+  },
+  "heritage": {
+    "label": "Heritage",
+    "nationalIch": "<vi>Phở Hà Nội</vi> and <vi>Phở Nam Định</vi> are listed as national intangible cultural heritage of Vietnam.",
+    "unescoDossier": "A dossier for UNESCO is being prepared.",
+    "source": "[placeholder] Source: Nhân Dân — full citation to be added."
+  },
+  "about": {
+    "title": "About this project",
+    "intro": "[placeholder] Phở Việt is an illustrated journey through the phở of Vietnam's regions, in English, Thai and Vietnamese.",
+    "creditsTitle": "Credits",
+    "credits": "[placeholder] Illustrations, photography and the logo are in production. All artwork shown on this site is a placeholder.",
+    "dataTitle": "Data sources",
+    "data": "[placeholder] Province boundaries follow the 34-unit administrative scheme in effect from 1 July 2025. Sources and licences will be listed here.",
+    "back": "Back to the journey"
+  },
+  "footer": {
+    "rights": "© {{year}} Phở Việt",
+    "artNote": "Artwork shown is a placeholder."
+  },
+  "map": {
+    "title": "Map of Vietnam",
+    "comingSoon": "The interactive map is being built.",
+    "hoangSa": "Hoàng Sa Archipelago",
+    "truongSa": "Trường Sa Archipelago"
+  }
+}

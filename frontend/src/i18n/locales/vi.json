@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Phở Việt — hành trình làn hơi qua Việt Nam",
+    "description": "Theo làn hơi ấm từ nồi nước dùng qua những miền di sản của Việt Nam, qua từng bát phở.",
+    "aboutTitle": "Giới thiệu & ghi nhận — Phở Việt"
+  },
+  "app": {
+    "name": "Phở Việt",
+    "tagline": "Hành trình hương vị qua những miền di sản Việt Nam"
+  },
+  "brand": {
+    "wordmark": "Phở",
+    "line": "Hành trình Phở",
+    "homeLabel": "Phở Việt — về đầu trang"
+  },
+  "gate": {
+    "title": "Chọn ngôn ngữ",
+    "continue": "Tiếp tục"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "map": "Bản đồ",
+    "chapters": "Các chương",
+    "about": "Giới thiệu",
+    "changeLanguage": "Đổi ngôn ngữ",
+    "skipToContent": "Chuyển đến nội dung",
+    "primary": "Điều hướng chính"
+  },
+  "hero": {
+    "kicker": "Làn hơi trên đất Việt",
+    "title": "Phở",
+    "tagline": "Theo làn hơi ấm từ nồi nước dùng, lan qua những miền di sản của Việt Nam — từ núi rừng phía Bắc đến đồng bằng phương Nam.",
+    "scrollCue": "Cuộn để bắt đầu"
+  },
+  "intro": {
+    "kicker": "Hành trình",
+    "statement": "Mỗi bát phở bắt đầu từ một hạt gạo. Hạt gạo hóa thành sợi bánh mềm mượt, gặp nồi nước dùng ninh nhiều giờ, rồi bay lên thành làn hơi — mang hương vị của vùng đất này đến vùng đất khác."
+  },
+  "outro": {
+    "kicker": "Nơi làn hơi lắng lại",
+    "title": "Một đất nước, nhiều bát phở",
+    "body": "Từ vùng cao phía Bắc đến đồng bằng phương Nam, mỗi miền giữ một cách riêng với gạo, nước dùng và rau thơm. Làn hơi tan dần; hành trình vẫn ở lại.",
+    "credits": "Ghi nhận & nguồn dữ liệu",
+    "backToTop": "Trở về điểm bắt đầu"
+  },
+  "heritage": {
+    "label": "Di sản",
+    "nationalIch": "Phở Hà Nội và Phở Nam Định là di sản văn hóa phi vật thể quốc gia.",
+    "unescoDossier": "Hồ sơ đề nghị UNESCO đang được xây dựng.",
+    "source": "[placeholder] Nguồn: Nhân Dân — trích dẫn đầy đủ sẽ được bổ sung."
+  },
+  "about": {
+    "title": "Về dự án",
+    "intro": "[placeholder] Phở Việt là hành trình minh họa qua những bát phở của các vùng miền Việt Nam, bằng tiếng Anh, tiếng Thái và tiếng Việt.",
+    "creditsTitle": "Ghi nhận",
+    "credits": "[placeholder] Tranh minh họa, ảnh và logo đang được thực hiện. Mọi hình ảnh trên trang hiện là bản tạm.",
+    "dataTitle": "Nguồn dữ liệu",
+    "data": "[placeholder] Ranh giới tỉnh theo phương án 34 đơn vị hành chính có hiệu lực từ ngày 1 tháng 7 năm 2025. Nguồn và giấy phép sẽ được liệt kê tại đây.",
+    "back": "Trở lại hành trình"
+  },
+  "footer": {
+    "rights": "© {{year}} Phở Việt",
+    "artNote": "Hình ảnh hiện là bản tạm."
+  },
+  "map": {
+    "title": "Bản đồ Việt Nam",
+    "comingSoon": "Bản đồ tương tác đang được xây dựng.",
+    "hoangSa": "Quần đảo Hoàng Sa",
+    "truongSa": "Quần đảo Trường Sa"
+  }
+}
