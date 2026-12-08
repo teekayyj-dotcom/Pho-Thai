@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+
+/* Light only (v1). The `dark` variant is kept so generated shadcn classes compile; no `.dark` theme exists. */
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn semantic variables → palette tokens (architecture §8.2) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-deep);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-steam);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-copper-deep);
+  --primary-foreground: var(--color-steam);
+  --secondary: var(--color-paper-deep);
+  --secondary-foreground: var(--color-ink);
+  --muted: color-mix(in oklab, var(--color-paper-deep) 70%, var(--color-paper));
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-jade-wash);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-terracotta-deep);
+  --border: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  --input: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  --ring: var(--color-jade-deep);
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply min-h-svh bg-paper text-body text-ink;
+    font-feature-settings: "kern", "liga";
+  }
+
+  /* Watercolor paper: generated grain + two very soft pigment blooms (jade top-left, peach lower-right).
+     A fixed, non-interactive layer so it never repaints on scroll. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(60vmax 45vmax at -6% -8%, color-mix(in oklab, var(--color-jade-wash) 34%, transparent), transparent 70%),
+      radial-gradient(55vmax 42vmax at 108% 104%, color-mix(in oklab, var(--color-peach) 38%, transparent), transparent 68%),
+      url("./assets/textures/paper-grain.svg");
+    background-size: auto, auto, 360px 360px;
+    background-blend-mode: multiply, multiply, multiply;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply text-jade-deep underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-jade-deep;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-jade-wash) 60%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Thai: no tracking, no uppercase, no italics; generous leading (CLAUDE.md §6). */
+  :lang(th) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-style: normal !important;
+  }
+  :root:lang(th) body {
+    line-height: 1.75;
+  }
+  :root:lang(th) .font-display {
+    line-height: 1.35;
+  }
+}
+
+@layer components {
+  /* Small label: Be Vietnam Pro 500, tracked caps for Latin/Vietnamese; plain for Thai. */
+  .label {
+    @apply font-sans text-label font-medium tracking-[0.08em] text-ink-soft uppercase;
+  }
+
+  .prose-width {
+    max-width: var(--container-prose);
+  }
+
+  /* SplitText masks (React Bits wrapper): room for stacked Vietnamese marks. */
+  .split-line-mask,
+  .split-word-mask,
+  .split-char-mask {
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+
+  /* Hairline that reads like a pencil rule on paper */
+  .hairline {
+    @apply h-px w-full bg-ink/10;
+  }
+}
+
+@layer utilities {
+  .text-balance-safe {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

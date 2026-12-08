@@ -1,0 +1,20 @@
+/*
+ * Self-hosted Google Fonts via Fontsource (no runtime CDN dependency).
+ * Each file ships every subset (incl. vietnamese / thai) with unicode-range,
+ * so the browser only downloads the glyph ranges actually used.
+ */
+
+/* Body — Be Vietnam Pro: designed for full Vietnamese diacritics */
+@import "@fontsource/be-vietnam-pro/300.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+/* Display — Playfair Display (variable, has vietnamese subset) */
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+
+/* Thai — swapped in when lang="th" */
+@import "@fontsource-variable/noto-sans-thai";
+@import "@fontsource-variable/noto-serif-thai";

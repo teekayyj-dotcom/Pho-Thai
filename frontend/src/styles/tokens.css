@@ -1,0 +1,66 @@
+/*
+ * Design tokens — "steam over watercolor paper" (docs/architecture.md §8).
+ * Palette sampled from docs/references/theme-moodboard-01.jpg and tuned for contrast on `paper`.
+ * Light pigments (steam, jade-wash, broth, peach) are fills only, never text.
+ */
+@theme {
+  --color-paper: #f6f1df;
+  --color-paper-deep: #ede4cb;
+  --color-steam: #fdfaf2;
+  --color-steam-shadow: #d6d3c6;
+  --color-ink: #3a2214;
+  --color-ink-soft: #6b4f3a;
+  --color-jade-wash: #9ecab8;
+  --color-jade: #4a9280;
+  --color-jade-deep: #2f6b5b;
+  --color-broth: #d1af73;
+  --color-husk-gold: #af7d31;
+  --color-broth-deep: #9a6a24;
+  --color-copper: #bf835e;
+  --color-copper-deep: #8e5b3a;
+  --color-terracotta: #c47a5a;
+  --color-terracotta-deep: #a85a3c;
+  --color-peach: #e9c3a6;
+
+  /* Fonts (§5.3). Thai companions sit in the stack so stray Thai glyphs (gate, lockup) render well;
+     :root:lang(th) below re-states them for the Thai page. */
+  --font-sans: "Be Vietnam Pro", "Noto Sans Thai Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", "Noto Serif Thai Variable", "Be Vietnam Pro", Georgia, serif;
+  --font-heading: var(--font-display);
+
+  /* Fluid type scale (§8.3) */
+  --text-hero: clamp(5rem, 18vw, 15rem);
+  --text-hero--line-height: 1.05;
+  --text-chapter: clamp(2.4rem, 6vw, 5rem);
+  --text-chapter--line-height: 1.08;
+  --text-statement: clamp(1.6rem, 3.4vw, 3rem);
+  --text-statement--line-height: 1.3;
+  --text-lede: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lede--line-height: 1.6;
+  --text-body: clamp(1rem, 1.15vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Soft, paper-like elevation: max 24px blur at ~6% ink */
+  --shadow-paper: 0 8px 24px -8px rgb(58 34 20 / 0.06);
+
+  --ease-silk: cubic-bezier(0.37, 0, 0.23, 1);
+  --container-prose: 68ch;
+}
+
+/* Thai page: same families, Thai faces first in effect (Be Vietnam Pro has no Thai glyphs). */
+:root:lang(th) {
+  --font-sans: "Be Vietnam Pro", "Noto Sans Thai Variable", sans-serif;
+  --font-display: "Playfair Display Variable", "Noto Serif Thai Variable", serif;
+}
+
+/* Z layers (use as z-(--z-header) etc.) */
+:root {
+  --z-stage: 0;
+  --z-panel: 10;
+  --z-hud: 20;
+  --z-header: 40;
+  --z-gate: 60;
+}
