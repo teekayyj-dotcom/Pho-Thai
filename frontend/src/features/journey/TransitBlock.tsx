@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useDishText } from '@/content'
+import { useStopText } from '@/content'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { MOTION_QUERIES } from '@/lib/motion'
 
@@ -11,11 +11,11 @@ const easeOutQuad = (p: number) => 1 - (1 - p) * (1 - p)
 
 /**
  * Interlude between two chapters: "from → to" and a km counter driven by scroll (decorative).
- * The Huế → Pleiku transit is also a camera beat that frames Hoàng Sa and Trường Sa.
+ * The Nam Định → Sài Gòn transit is also a camera beat that frames Hoàng Sa and Trường Sa.
  */
 export function TransitBlock({ segment }: { segment: JourneySegment }) {
   const { t } = useTranslation('map')
-  const dishText = useDishText()
+  const stopText = useStopText()
   const rootRef = useRef<HTMLDivElement>(null)
   const counterRef = useRef<HTMLSpanElement>(null)
 
@@ -62,7 +62,7 @@ export function TransitBlock({ segment }: { segment: JourneySegment }) {
     >
       <div className="rounded-xl bg-paper/80 px-5 py-4">
         <p className="text-label font-medium tracking-[0.08em] text-ink-soft" lang="vi">
-          {t('journey.transit', { from: dishText.get(segment.from.id).name, to: dishText.get(segment.to.id).name })}
+          {t('journey.transit', { from: stopText(segment.from.id).name, to: stopText(segment.to.id).name })}
         </p>
         <p className="mt-1 font-display text-5xl text-husk-gold tabular-nums">
           <span ref={counterRef}>{segment.km}</span> <span className="text-2xl">{t('journey.km')}</span>

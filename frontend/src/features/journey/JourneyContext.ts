@@ -1,8 +1,8 @@
 import { createContext, type RefObject, useContext } from 'react'
 
 export interface JourneyContextValue {
-  activeDishId: string | null
-  setActiveDishId: (id: string | null) => void
+  activeStopId: string | null
+  setActiveStopId: (id: string | null) => void
   /** Scroll container holding the sticky stage and the chapter beats (`[data-beat]`). */
   containerRef: RefObject<HTMLDivElement | null>
   stageRef: RefObject<HTMLDivElement | null>
@@ -20,7 +20,7 @@ export function useJourney(): JourneyContextValue {
   return ctx
 }
 
-/** The dish whose chapter is currently centred in the viewport (null between chapters / outside the journey). */
+/** The stop whose chapter is currently held by the camera (null between stops / outside the journey). */
 export function useActiveChapter(): string | null {
-  return useJourney().activeDishId
+  return useJourney().activeStopId
 }

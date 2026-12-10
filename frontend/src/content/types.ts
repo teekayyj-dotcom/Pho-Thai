@@ -8,13 +8,16 @@ export type Element = 'kim' | 'moc' | 'thuy' | 'hoa' | 'tho'
 /** [longitude, latitude] in degrees. */
 export type LonLat = [number, number]
 
-export type DishTag = 'bo' | 'ga' | 'vit' | 'hai-san' | 'kho' | 'cuon' | 'trang-tay'
+/** The three parts of a bowl — the organising frame of the phở styles. */
+export type BowlPart = 'nuoc-dung' | 'an-kem' | 'banh-pho'
 
 export interface Asset {
   id: string
   kind: 'illustration' | 'photo' | 'video' | 'texture'
   /** Import URL once the file exists; `null` while the asset is still a placeholder. */
   src: string | null
+  /** Responsive candidates (`url 800w, url 1600w`) when several widths were exported. */
+  srcSet?: string
   status: 'placeholder' | 'commissioned' | 'final'
   /** Artist / photographer and licence. */
   credit: string
@@ -25,21 +28,29 @@ export interface Asset {
   review?: { noSmoke: boolean; noBamboo: boolean; noReligiousRoyalSymbols?: boolean; reviewer: string }
 }
 
-export interface Dish {
-  /** Stable id, also the key in content/locales/{lng}/dishes.json. */
+/** A stop of the map journey: one province, where one or more phở styles open as pages. */
+export interface Stop {
+  /** Stable id, also the key in content/locales/{lng}/stops.json. */
   id: string
-  /** Journey order, north → south (§9.1). */
-  order: number
-  status: 'confirmed' | 'proposed'
   /** Official 2025 province code = TopoJSON feature id. */
   provinceCode: string
-  /** Merger context (2025 reform). Display text lives in dishes.json `place`. */
+  /** Merger context (2025 reform). Display text lives in stops.json `place`. */
   locality: { formerProvince?: string; formerDistrict?: string; note?: string }
   /** Approximate pin position of the locality; steam-trail waypoint; transit distance. */
   anchor: LonLat
+  /** Accent of the province wash on the map. */
+  element: Element
+  /** Phở styles read at this stop, in page order. */
+  styleIds: string[]
+}
+
+/** A phở style: one page of the journey, classed by the part of the bowl it changes. */
+export interface PhoStyle {
+  /** Stable id, also the key in content/locales/{lng}/styles.json and the page anchor (#id). */
+  id: string
+  part: BowlPart
   element: Element
   /** Only Phở Hà Nội and Phở Nam Định — see architecture §9.3. */
   heritage?: 'national-ich'
-  tags: DishTag[]
   assets: Asset[]
 }

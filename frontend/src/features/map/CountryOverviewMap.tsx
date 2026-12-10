@@ -1,18 +1,18 @@
 import { useRef } from 'react'
 
-import { dishes, dishesByProvince } from '@/content'
+import { stops, stopsByProvince } from '@/content'
 import { cn } from '@/lib/utils'
 
 import { useNearViewport } from './useNearViewport'
 import { VietnamMap } from './VietnamMap'
 import type { MapPin } from './VietnamMapImpl'
 
-const HIGHLIGHT = [...dishesByProvince.keys()]
-const PINS: MapPin[] = dishes.map((d) => ({ id: d.id, anchor: d.anchor }))
+const HIGHLIGHT = [...stopsByProvince.keys()]
+const PINS: MapPin[] = stops.map((s) => ({ id: s.id, anchor: s.anchor }))
 
 /**
  * Static whole-country frame — Hoàng Sa & Trường Sa included (in place on landscape, in insets on
- * portrait) — with the dish provinces washed in. For the Outro. Give it a size via `className`
+ * portrait) — with the journey's stop provinces washed in. For the Outro. Give it a size via `className`
  * (default: 4:5 box, 70svh max). Loads lazily when it approaches the viewport.
  */
 export function CountryOverviewMap({ className }: { className?: string }) {

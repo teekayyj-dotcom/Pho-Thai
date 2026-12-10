@@ -1,37 +1,41 @@
 import { Fragment, lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { LangText, useDishText } from '@/content'
+import { BOWL_PARTS, CODA_STYLE_ID, getStyle, styleNumber, stylesByPart, useStyleText } from '@/content'
 import { useNearViewport } from '@/features/map'
 import { EASE, gsap, useGSAP } from '@/lib/gsap'
 import { MOTION_QUERIES } from '@/lib/motion'
 
-import { ChapterBeat } from './ChapterBeat'
 import { chapters, LAT_NORTH, LAT_SOUTH, segments } from './chapters'
 import { JourneyContext, type JourneyContextValue } from './JourneyContext'
 import { LatitudeRail } from './LatitudeRail'
+import { StopBeat } from './StopBeat'
+import { StylePage } from './StylePage'
 import { TransitBlock } from './TransitBlock'
 
 const JourneyStage = lazy(() => import('./JourneyStage'))
 
+const coda = getStyle(CODA_STYLE_ID)
+
 /**
- * The map journey: a sticky watercolor map stage with dish chapters scrolling over it, north → south.
- * The map module loads when the journey approaches the viewport.
+ * The map journey: a sticky watercolor map stage with stop chapters scrolling over it, north → south.
+ * At each stop, the phở style pages open over the held map; phở chay closes the journey over the
+ * whole country. The map module loads when the journey approaches the viewport.
  */
 export function Journey() {
   const { t } = useTranslation('map')
-  const dishText = useDishText()
+  const styleText = useStyleText()
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const trailRef = useRef<SVGGElement>(null)
   const railMarkerRef = useRef<HTMLDivElement>(null)
   const railReadoutRef = useRef<HTMLSpanElement>(null)
-  const [activeDishId, setActiveDishId] = useState<string | null>(null)
+  const [activeStopId, setActiveStopId] = useState<string | null>(null)
   const near = useNearViewport(containerRef)
 
   const ctx = useMemo<JourneyContextValue>(
-    () => ({ activeDishId, setActiveDishId, containerRef, stageRef, trailRef, railMarkerRef, railReadoutRef }),
-    [activeDishId],
+    () => ({ activeStopId, setActiveStopId, containerRef, stageRef, trailRef, railMarkerRef, railReadoutRef }),
+    [activeStopId],
   )
 
   // Panels fade up as they enter (motion only; under reduced motion they are simply there).
@@ -80,47 +84,54 @@ export function Journey() {
               </h2>
               <p className="mt-4 text-body text-ink-soft">{t('journey.intro')}</p>
               <nav aria-label={t('journey.chapters')} className="mt-6">
-                <ol className="grid gap-1.5 text-sm">
-                  {chapters.map((d, i) => (
-                    <li key={d.id}>
-                      <a
-                        href={`#dish-${d.id}`}
-                        className="inline-flex gap-3 rounded text-ink underline-offset-4 hover:text-jade-deep hover:underline focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none"
-                      >
-                        <span className="text-ink-soft tabular-nums" aria-hidden="true">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
-                        <span lang="vi">{dishText.get(d.id).name}</span>
-                        <span className="sr-only">
-                          {' — '}
-                          <LangText text={dishText.get(d.id).place} />
-                        </span>
-                      </a>
-                    </li>
+                <p className="text-label font-medium tracking-[0.08em] text-ink-soft">{t('journey.partsTitle')}</p>
+                <div className="mt-3 grid gap-4">
+                  {BOWL_PARTS.map((part) => (
+                    <div key={part} className="border-t border-ink/10 pt-3">
+                      <p className="font-medium text-jade-deep">{t(`parts.${part}.name`)}</p>
+                      <p className="text-sm text-ink-soft">{t(`parts.${part}.body`)}</p>
+                      <ol className="mt-2 grid gap-1 text-sm">
+                        {(stylesByPart.get(part) ?? []).map((s) => (
+                          <li key={s.id}>
+                            <a
+                              href={`#${s.id}`}
+                              className="inline-flex gap-3 rounded text-ink underline-offset-4 hover:text-jade-deep hover:underline focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none"
+                            >
+                              <span className="text-ink-soft tabular-nums" aria-hidden="true">
+                                {styleNumber(s)}
+                              </span>
+                              <span lang="vi">{styleText(s.id).name}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
                   ))}
-                </ol>
+                </div>
               </nav>
             </div>
           </header>
 
-          {chapters.map((dish, i) => {
+          {chapters.map((stop, i) => {
             const seg = segments[i]
             return (
-              <Fragment key={dish.id}>
-                <ChapterBeat dish={dish} index={i} />
-                {seg?.showTransit ? <TransitBlock segment={seg} /> : null}
+              <Fragment key={stop.id}>
+                <StopBeat stop={stop} index={i} />
+                {seg ? <TransitBlock segment={seg} /> : null}
               </Fragment>
             )
           })}
 
-          <div
-            data-beat=""
-            data-beat-kind="finale"
-            data-dish-float={chapters.length - 1}
-            data-lat={LAT_SOUTH}
-            aria-hidden="true"
-            className="h-[100svh]"
-          />
+          {/* Finale: the camera pulls back to the whole country; phở chay closes the journey. */}
+          <div data-beat="" data-beat-kind="finale" data-dish-float={chapters.length - 1} data-lat={LAT_SOUTH}>
+            <div className="flex h-[80svh] items-end px-4 pb-[6svh] lg:items-center lg:px-[6vw] lg:pb-0">
+              <p className="journey-panel max-w-[30rem] rounded-xl bg-paper/88 px-5 py-4 text-lede text-ink">
+                {t('journey.codaNote')}
+              </p>
+            </div>
+            {coda ? <StylePage style={coda} headingAs="h3" /> : null}
+            <div aria-hidden="true" className="h-[30svh]" />
+          </div>
         </div>
       </div>
     </JourneyContext>

@@ -9,7 +9,6 @@
   "hoangSaA11y": "Hoàng Sa Archipelago, part of Đà Nẵng City, Vietnam",
   "truongSaA11y": "Trường Sa Archipelago, part of Khánh Hòa Province, Vietnam",
   "provinceIncludes": "{{name}}, including the {{archipelago}}",
-  "provinceWithDishes": "{{name}} — {{dishes}}",
   "loading": "Loading the map…",
   "error": "The map could not be loaded. The dishes are listed below.",
   "keyboardHint": "Arrow keys move between provinces, Enter selects, Esc clears.",
@@ -22,28 +21,31 @@
   "explore": {
     "eyebrow": "Explore",
     "title": "Wander the map",
-    "intro": "Choose any of the 34 provinces and cities. Washed in gold are the places with a featured phở.",
-    "listTitle": "Featured phở",
+    "intro": "Choose any of the 34 provinces and cities. Washed in gold are the stops of the journey.",
+    "listTitle": "The ten styles",
     "panelTitle": "Province details",
-    "prompt": "Select a province on the map, or a dish from the list.",
+    "prompt": "Select a province on the map, or a style from the list.",
     "noDish": "No featured phở here yet.",
     "close": "Close",
     "clear": "Clear selection",
-    "readChapter": "Read the chapter"
+    "readChapter": "Read the page"
   },
   "journey": {
     "eyebrow": "The journey",
     "title": "Follow the steam, north to south",
-    "intro": "Scroll to travel with the steam from one bowl to the next.",
-    "chapterNumber": "No.{{n}}",
+    "intro": "Ten styles of phở, each changing one part of the bowl. Scroll to travel with the steam, north to south; at every stop a page opens.",
     "chapters": "Chapters",
     "transit": "{{from}} → {{to}}",
     "transitNote": "The steam drifts on",
     "transitSea": "Over the East Sea (Biển Đông), past Hoàng Sa and Trường Sa",
     "km": "km",
-    "proposed": "Proposed — pending confirmation",
     "element": "Element",
-    "latitude": "N {{value}}°"
+    "latitude": "N {{value}}°",
+    "stopNumber": "Stop {{n}}",
+    "styleNumber": "No.{{n}}",
+    "stylesHere": "Read at this stop",
+    "partsTitle": "The three parts of a bowl",
+    "codaNote": "Back over the whole country, one last bowl."
   },
   "heritage": {
     "nationalIch": "National intangible cultural heritage of Vietnam"
@@ -91,5 +93,20 @@
     "91": "An Giang",
     "92": "Cần Thơ",
     "96": "Cà Mau"
-  }
+  },
+  "parts": {
+    "nuoc-dung": {
+      "name": "Broth",
+      "body": "Bones or vegetables, steady heat, charred ginger and star anise."
+    },
+    "an-kem": {
+      "name": "Meat & toppings",
+      "body": "What rests on the noodles: beef, chicken, the catch of the bay."
+    },
+    "banh-pho": {
+      "name": "Rice noodles",
+      "body": "Poured, steamed, cut, rolled or tossed in the pan."
+    }
+  },
+  "provinceWithStyles": "{{name}} — {{styles}}"
 }

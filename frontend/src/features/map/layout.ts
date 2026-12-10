@@ -150,13 +150,3 @@ export function computeFrame(geo: GeoData, width: number, height: number): MapFr
   }
 }
 
-/** Screen boxes for the corner insets shown whenever the archipelagos leave the camera frame. */
-export function cornerInsetBoxes(width: number, top: number, right: number): Record<ArchipelagoId, Rect> {
-  const w = Math.round(Math.min(Math.max(width * 0.2, 140), 172))
-  const h = Math.round(w * 0.8)
-  const x = width - right - w
-  return {
-    'hoang-sa': { x, y: top, w, h },
-    'truong-sa': { x, y: top + h + 8, w, h },
-  }
-}

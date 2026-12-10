@@ -1,0 +1,218 @@
+{
+  "pho-trang-tay": {
+    "name": "Phở tráng tay",
+    "kicker": "The noodle sheet that makes the bowl",
+    "lede": "In <vi>Tráng Kìm</vi>, on the road from <vi>Hà Giang</vi> town up to <vi>Đồng Văn</vi>, the noodle sheets are still poured by hand. Rice batter is spread quickly into a thin, even layer; once steamed, the sheet is lifted off with a wooden stick, left to cool, folded and cut into ribbons.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "The sheets are made from upland rice grown by the <vi>Giáy</vi> people. The ribbons are soft rather than chewy and keep the scent of the rice. Here the noodle deserves to be remembered as much as the broth."
+      },
+      {
+        "label": "the bowl — bát phở",
+        "body": "Hand-poured noodles usually come with black-boned or free-range hill chicken. In Chef Quân’s version the broth carries the highland spices: wild pepper, black cardamom and <vi>mắc khén</vi>."
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Take a first mouthful of noodles on their own, then one with the chicken, to find the scent of the upland rice."
+      }
+    ],
+    "alt": {
+      "hero": "Chicken phở in a blue-rimmed porcelain bowl, golden broth topped with coriander and spring onion, on a red floral cloth"
+    }
+  },
+  "pho-ha-noi": {
+    "name": "Phở Hà Nội",
+    "kicker": "A clear broth, a clean taste",
+    "lede": "A bowl of <vi>Phở Hà Nội</vi> is judged first by its broth: clear, clean, fragrant with charred ginger, cinnamon and star anise. The familiar way to begin is a first spoonful as soon as the bowl is set down, before adding anything.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "The broth is simmered from beef bones. The cook keeps the heat steady and skims it clear, then weighs the amount and timing of charred shallot, charred ginger, cinnamon, star anise and black cardamom."
+      },
+      {
+        "label": "at the table — ăn kèm",
+        "body": "The traditional northern bowl is served simply: spring onion, a few slices of chilli, a squeeze of lime. Taste first, then adjust."
+      },
+      {
+        "label": "heritage — di sản",
+        "body": "<vi>Phở Hà Nội</vi> and <vi>Phở Nam Định</vi> are listed as national intangible cultural heritage of Vietnam."
+      }
+    ],
+    "alt": {
+      "hero": "Clear-broth beef phở in a blue-rimmed porcelain bowl with beef, spring onion and coriander, on a red floral cloth"
+    }
+  },
+  "pho-tai-lan": {
+    "name": "Phở tái lăn",
+    "kicker": "Beef through a hot pan",
+    "lede": "Instead of blanching the rare beef in broth, thinly sliced beef is tossed very quickly in a hot, greased pan with garlic, ginger and spring onion, then placed in the bowl and covered with broth. The method is tied to the shop Mr <vi>Nguyễn Trọng Thìn</vi> opened in 1979 at 13 <vi>Lò Đúc</vi>, <vi>Hà Nội</vi>.",
+    "topics": [
+      {
+        "label": "beef — thịt bò",
+        "body": "High heat and quick hands: the beef firms on the outside while staying tender inside, carrying the garlic and a little richness from the pan."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "The fat and garlic from the pan melt into the broth, so a bowl of <vi>tái lăn</vi> is richer than an ordinary rare-beef bowl."
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Eat it as soon as the broth is poured, while the aroma of the pan is strongest."
+      }
+    ],
+    "alt": {
+      "hero": "A bowl of <vi>phở tái lăn</vi>, pan-tossed beef piled on the broth, on a red floral cloth"
+    }
+  },
+  "pho-ga": {
+    "name": "Phở gà",
+    "kicker": "When chicken takes the place of beef",
+    "lede": "Chicken phở came after beef phở. Some accounts place its arrival in <vi>Hà Nội</vi> in the late 1930s, on days when no beef was sold at market. What began as a stopgap became a style of its own.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "Simmered from chicken bones, the broth is usually lighter and gently sweet; the cinnamon and star anise are held back to let the chicken come through."
+      },
+      {
+        "label": "toppings — ăn kèm",
+        "body": "Poached chicken, torn or sliced, scattered with finely cut lime leaf and spring onion; many add a little lime and chilli."
+      },
+      {
+        "label": "place — vùng đất",
+        "body": "Up in <vi>Tráng Kìm</vi>, black-chicken phở is another branch: the bird is cooked with wild pepper, black cardamom and <vi>mắc khén</vi>, and served on hand-poured noodles."
+      }
+    ],
+    "alt": {
+      "hero": "Clear chicken phở with torn chicken, spring onion and herbs, on a red floral cloth"
+    }
+  },
+  "pho-xao": {
+    "name": "Phở xào",
+    "kicker": "Rice noodles in the wok",
+    "lede": "In <vi>phở xào</vi> the noodles are not served in broth: they are tossed in a hot pan with beef and greens until the edges catch a little colour and a light, glossy sauce clings to every ribbon.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "The noodles must be sturdy enough not to break in the pan; a little browning on the ribbons gives the dish its own pan aroma."
+      },
+      {
+        "label": "beef & greens — thịt và rau",
+        "body": "The beef is usually cooked separately, just to the point, with greens, celery or onion, and only then tossed with the noodles."
+      },
+      {
+        "label": "memory — ký ức",
+        "body": "The history of <vi>phở xào</vi> is little documented. The dish lives mostly in the memory of long-standing phở shops in <vi>Hà Nội</vi>’s Old Quarter."
+      }
+    ],
+    "alt": {
+      "hero": "A plate of pan-tossed phở noodles with beef, mushrooms, greens, carrot and onion, on a red floral cloth"
+    }
+  },
+  "pho-cuon": {
+    "name": "Phở cuốn",
+    "kicker": "The sheet left whole, then rolled",
+    "lede": "In <vi>Ngũ Xã</vi>, by <vi>Trúc Bạch</vi> lake, cooks keep the noodle sheet whole, uncut, and roll it around a filling. From a sheet of phở noodle comes a dish you hold in your hand.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "The sheet must be soft and supple enough to hold the filling without tearing. In the first bite, its softness is what you notice first."
+      },
+      {
+        "label": "filling — nhân",
+        "body": "The filling is usually stir-fried beef with lettuce and herbs, served with a small bowl of sweet-and-sour dipping sauce."
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Try a roll on its own, then dip it lightly so the sauce does not overwhelm the softness of the sheet."
+      }
+    ],
+    "alt": {
+      "hero": "A plate of rolled phở: white rice-noodle sheets wrapped around beef and lettuce, on a red floral cloth"
+    }
+  },
+  "pho-hai-san-ha-long": {
+    "name": "Phở hải sản Hạ Long",
+    "kicker": "The clean sweetness of the bay",
+    "lede": "Chef <vi>Quân</vi>’s <vi>Hạ Long</vi> seafood phở holds prawns, squid, mantis shrimp, eel and clams. A bone broth keeps the familiar taste of phở; the clean sweetness of the sea comes through as you eat it with the noodles.",
+    "topics": [
+      {
+        "label": "inspiration — cảm hứng",
+        "body": "The idea began on the floating rafts of <vi>Cửa Vạn</vi>, where fishing families take seafood from the nets straight into a simmering pot: clear, gently sour, touched with ginger and deeply sweet."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "The difficulty is balancing two tastes in one spoonful: bone broth for depth and familiarity, seafood for clean sweetness. If the bones overpower the clams, the cook rebalances the two."
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Taste a spoonful of broth alone, then take noodles with a piece of squid or a prawn to feel the two tastes meet."
+      }
+    ],
+    "alt": {
+      "hero": "A seafood phở bowl with prawns, mantis shrimp and fried tofu, scattered with water celery"
+    }
+  },
+  "pho-nam-dinh": {
+    "name": "Phở Nam Định",
+    "kicker": "Vân Cù noodles, a deeper broth",
+    "lede": "To speak of <vi>Phở Nam Định</vi> is to speak of the families who make it, and of how they pass their craft down batch by batch of noodles, pot by pot of broth. Every kitchen seasons in its own way.",
+    "topics": [
+      {
+        "label": "noodles — bánh phở",
+        "body": "Noodle makers in <vi>Vân Cù</vi> village prize sheets that are thin, soft and springy. As Mr <vi>Vũ Văn Đê</vi> puts it, a poorly made sheet breaks, falls apart and clouds the broth."
+      },
+      {
+        "label": "broth — nước dùng",
+        "body": "The clarity of the bowl is kept by the broth and by the noodles alike. Try noodles and broth in one mouthful to feel the softness and the finish."
+      },
+      {
+        "label": "heritage — di sản",
+        "body": "<vi>Phở Hà Nội</vi> and <vi>Phở Nam Định</vi> are listed as national intangible cultural heritage of Vietnam."
+      }
+    ],
+    "alt": {
+      "hero": "<vi>Nam Định</vi> beef phở in a blue-rimmed porcelain bowl, with beef, blanched spring onion and chopped coriander, on a red floral cloth"
+    }
+  },
+  "pho-sai-gon": {
+    "name": "Phở Sài Gòn",
+    "kicker": "A bowl finished by the diner",
+    "lede": "Phở travelled south with people from the north, above all after 1954, and changed with southern tastes: a sweeter, fuller broth, and a table laid with bean sprouts, herbs, hoisin and chilli sauce.",
+    "topics": [
+      {
+        "label": "at the table — ăn kèm",
+        "body": "Thai basil, sawtooth herb, raw bean sprouts, lime, chilli and two sauces are set out for each diner to add as they like."
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Taste a spoonful first, then add a sprig of herbs: the diner, too, helps make the flavour of the bowl in front of them."
+      }
+    ],
+    "alt": {
+      "hero": "A <vi>Sài Gòn</vi> beef phở beside a plate of bean sprouts and basil and a small bowl of hoisin, on a red floral cloth"
+    }
+  },
+  "pho-chay": {
+    "name": "Phở chay",
+    "kicker": "A pause in the journey",
+    "lede": "With no bones in the pot, vegetarian phở draws its sweetness from vegetables and mushrooms, yet keeps the charred ginger, cinnamon and star anise that tell you it is phở.",
+    "topics": [
+      {
+        "label": "broth — nước dùng",
+        "body": "The sweetness comes from vegetables, so the clean taste reveals itself more slowly. Take a moment for the aroma while the bowl is hot, and for what stays after each spoonful."
+      },
+      {
+        "label": "the cook’s question — câu hỏi của người nấu",
+        "body": "A spoonful of broth may taste clean on its own, but with the noodles, is it still clear enough to make you reach for another mouthful?"
+      },
+      {
+        "label": "how to taste — cách thưởng thức",
+        "body": "Taste the broth on its own first, then a mouthful of noodles with what is in the bowl."
+      }
+    ],
+    "alt": {
+      "hero": "A bowl of vegetarian phở beside a plate of herbs and bean sprouts, lime and sauces"
+    }
+  }
+}

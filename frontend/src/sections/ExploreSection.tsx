@@ -3,18 +3,21 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { dishes, dishesByProvince, LangText, useDishText } from '@/content'
-import { DishCard } from '@/features/journey'
+import { BOWL_PARTS, stopOfStyle, stops, stopsByProvince, stylesAt, stylesByPart, useStyleText } from '@/content'
+import { StyleSummary } from '@/features/journey'
 import { type MapPin, useNearViewport, VietnamMap } from '@/features/map'
 import { useIsDesktop } from '@/hooks/useJourneyBreakpoint'
 
-const HIGHLIGHT = [...dishesByProvince.keys()]
-const PINS: MapPin[] = dishes.map((d) => ({ id: d.id, anchor: d.anchor }))
+const HIGHLIGHT = [...stopsByProvince.keys()]
+const PINS: MapPin[] = stops.map((s) => ({ id: s.id, anchor: s.anchor }))
 
-/** Selected province: its featured dishes, or a "none yet" note. */
+const linkClass =
+  'text-jade-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none'
+
+/** Selected province: the phở styles read at its stop, or a "none yet" note. */
 function ProvinceDetails({ code, headingId, onNavigate }: { code: string; headingId?: string; onNavigate?: () => void }) {
   const { t } = useTranslation('map')
-  const list = dishesByProvince.get(code) ?? []
+  const list = (stopsByProvince.get(code) ?? []).flatMap(stylesAt)
   return (
     <div className="flex flex-col gap-6">
       {headingId ? (
@@ -23,14 +26,10 @@ function ProvinceDetails({ code, headingId, onNavigate }: { code: string; headin
         </h3>
       ) : null}
       {list.length ? (
-        list.map((d) => (
-          <div key={d.id} className="flex flex-col gap-3 border-t border-ink/10 pt-4">
-            <DishCard dish={d} variant="compact" headingAs="h4" />
-            <a
-              href={`#dish-${d.id}`}
-              onClick={onNavigate}
-              className="self-start text-jade-deep underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none"
-            >
+        list.map((style) => (
+          <div key={style.id} className="flex flex-col gap-3 border-t border-ink/10 pt-4">
+            <StyleSummary style={style} headingAs="h4" />
+            <a href={`#${style.id}`} onClick={onNavigate} className={`self-start ${linkClass}`}>
               {t('explore.readChapter')}
             </a>
           </div>
@@ -42,32 +41,54 @@ function ProvinceDetails({ code, headingId, onNavigate }: { code: string; headin
   )
 }
 
-/** Always-present list of featured dishes: the keyboard/screen-reader equivalent of the map. */
-function DishList({ selectedCode, onSelect }: { selectedCode: string | null; onSelect: (code: string) => void }) {
+/** Always-present list of the ten styles by bowl part: the keyboard/screen-reader equivalent of the map.
+ *  A style with a stop selects its province; the coda (no stop) links straight to its page. */
+function StyleList({ selectedCode, onSelect }: { selectedCode: string | null; onSelect: (code: string) => void }) {
   const { t } = useTranslation('map')
-  const dishText = useDishText()
+  const styleText = useStyleText()
+  const itemClass =
+    'flex w-full items-baseline gap-2 rounded-lg px-3 py-1.5 text-left hover:bg-paper-deep focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none aria-pressed:bg-paper-deep'
   return (
     <nav aria-label={t('explore.listTitle')}>
       <h3 className="text-label font-medium tracking-[0.08em] text-jade-deep">{t('explore.listTitle')}</h3>
-      <ul className="mt-3 grid gap-1">
-        {dishes.map((d) => (
-          <li key={d.id}>
-            <button
-              type="button"
-              aria-pressed={selectedCode === d.provinceCode}
-              onClick={() => onSelect(d.provinceCode)}
-              className="flex w-full flex-col items-start rounded-lg px-3 py-2 text-left hover:bg-paper-deep focus-visible:ring-2 focus-visible:ring-jade-deep focus-visible:outline-none aria-pressed:bg-paper-deep"
-            >
-              <span lang="vi" className="font-medium text-ink">
-                {dishText.get(d.id).name}
-              </span>
-              <span className="text-sm text-ink-soft">
-                <LangText text={dishText.get(d.id).place} />
-              </span>
-            </button>
-          </li>
+      <div className="mt-3 grid gap-4">
+        {BOWL_PARTS.map((part) => (
+          <div key={part}>
+            <p className="px-3 text-sm text-ink-soft">{t(`parts.${part}.name`)}</p>
+            <ul className="mt-1 grid gap-0.5">
+              {(stylesByPart.get(part) ?? []).map((s) => {
+                const stop = stopOfStyle(s.id)
+                const name = (
+                  <span lang="vi" className="font-medium text-ink">
+                    {styleText(s.id).name}
+                  </span>
+                )
+                return (
+                  <li key={s.id}>
+                    {stop ? (
+                      <button
+                        type="button"
+                        aria-pressed={selectedCode === stop.provinceCode}
+                        onClick={() => onSelect(stop.provinceCode)}
+                        className={itemClass}
+                      >
+                        {name}
+                        <span className="text-sm text-ink-soft" lang="vi">
+                          · {t(`provinces.${stop.provinceCode}` as 'provinces.01')}
+                        </span>
+                      </button>
+                    ) : (
+                      <a href={`#${s.id}`} className={itemClass}>
+                        {name}
+                      </a>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </nav>
   )
 }
@@ -126,12 +147,12 @@ function ExploreContent() {
               <p className="text-ink-soft">{t('explore.prompt')}</p>
             )}
             <div className="border-t border-ink/10 pt-6">
-              <DishList selectedCode={selected} onSelect={select} />
+              <StyleList selectedCode={selected} onSelect={select} />
             </div>
           </aside>
         ) : (
           <>
-            <DishList selectedCode={selected} onSelect={select} />
+            <StyleList selectedCode={selected} onSelect={select} />
             <Sheet open={selected !== null} onOpenChange={(open) => !open && select(null)}>
               <SheetContent side="bottom" className="max-h-[80svh] overflow-y-auto bg-paper px-5 pb-8">
                 {selected ? (
@@ -154,7 +175,7 @@ function ExploreContent() {
   )
 }
 
-/** Explore mode: any of the 34 provinces by pointer, touch or keyboard; dish provinces highlighted. */
+/** Explore mode: any of the 34 provinces by pointer, touch or keyboard; the journey's stop provinces highlighted. */
 export function ExploreSection() {
   return (
     <section id="explore" aria-labelledby="explore-title" className="px-4 py-24 lg:px-[6vw]">

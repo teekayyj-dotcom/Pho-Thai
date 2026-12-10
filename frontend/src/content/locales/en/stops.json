@@ -1,0 +1,32 @@
+{
+  "ha-giang": {
+    "name": "Hà Giang",
+    "place": "<vi>Tráng Kìm</vi>, <vi>Hà Giang</vi> — now part of <vi>Tuyên Quang</vi> province",
+    "kicker": "Where the noodles are still poured by hand",
+    "lede": "The journey begins with the noodle sheet, the first part of every bowl."
+  },
+  "ha-noi": {
+    "name": "Hà Nội",
+    "place": "<vi>Hà Nội</vi>",
+    "kicker": "One city, five ways with phở",
+    "lede": "From the clear broth to the <vi>tái lăn</vi> pan, the plate of <vi>phở xào</vi> and the rolls by the lake: in <vi>Hà Nội</vi>, every part of the bowl has someone who does it differently."
+  },
+  "ha-long": {
+    "name": "Hạ Long",
+    "place": "<vi>Hạ Long</vi>, <vi>Quảng Ninh</vi>",
+    "kicker": "Phở meets the sea",
+    "lede": "Amid the sweetness and fragrance of the bay, what still tells you this is phở?"
+  },
+  "nam-dinh": {
+    "name": "Nam Định",
+    "place": "<vi>Nam Định</vi> — now part of <vi>Ninh Bình</vi> province",
+    "kicker": "Home of the families who keep the craft",
+    "lede": "Here, noodles and broth are handed down through generations."
+  },
+  "sai-gon": {
+    "name": "Sài Gòn",
+    "place": "<vi>Hồ Chí Minh</vi> City",
+    "kicker": "Phở goes south",
+    "lede": "More than a thousand kilometres from <vi>Hà Nội</vi>, the bowl changes with the people who eat it."
+  }
+}

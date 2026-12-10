@@ -1,0 +1,218 @@
+{
+  "pho-trang-tay": {
+    "name": "Phở tráng tay",
+    "kicker": "Tấm bánh làm nên bát phở",
+    "lede": "Ở Tráng Kìm, trên cung đường từ thành phố Hà Giang lên Đồng Văn, bánh phở vẫn được tráng bằng tay. Bột gạo được láng thật nhanh thành một lớp mỏng đều; khi chín, tấm bánh được nhấc ra bằng que gỗ, để nguội, gấp lại rồi thái sợi.",
+    "topics": [
+      {
+        "label": "bánh phở",
+        "body": "Bánh làm từ gạo nương của người Giáy. Sợi bánh mềm, ít dai và giữ mùi thơm của gạo. Ở đây, chiếc bánh phở đáng được nhớ ngang với nồi nước dùng."
+      },
+      {
+        "label": "bát phở",
+        "body": "Bánh tráng tay thường đi cùng gà đen hoặc gà đồi chăn thả. Trong cách nấu của Chef Quân, nước dùng có tiêu rừng, thảo quả và mắc khén của vùng cao."
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Gắp một đũa bánh trước, rồi mới ăn cùng một miếng gà, để nhận ra mùi gạo nương."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở gà trong bát sứ viền hoa lam, nước dùng vàng, rau mùi và hành, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-ha-noi": {
+    "name": "Phở Hà Nội",
+    "kicker": "Nước trong, vị thanh",
+    "lede": "Bát phở Hà Nội được đánh giá trước hết ở thìa nước dùng: trong, thanh, thơm hương gừng nướng và quế hồi. Cách ăn quen thuộc là nếm một thìa đầu tiên khi bát vừa đặt xuống, trước khi thêm gia vị.",
+    "topics": [
+      {
+        "label": "nước dùng",
+        "body": "Nước ninh từ xương bò. Người nấu giữ lửa, hớt bọt để nước trong, rồi cân lượng và thời điểm cho hành nướng, gừng nướng, quế, hồi, thảo quả."
+      },
+      {
+        "label": "ăn kèm",
+        "body": "Bát phở Bắc truyền thống dọn tối giản: hành lá, vài lát ớt, chút chanh. Nếm trước rồi mới gia giảm."
+      },
+      {
+        "label": "di sản",
+        "body": "Phở Hà Nội và Phở Nam Định là di sản văn hóa phi vật thể quốc gia."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở bò nước trong trong bát sứ viền hoa lam, thịt bò, hành và rau mùi, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-tai-lan": {
+    "name": "Phở tái lăn",
+    "kicker": "Thịt bò qua chảo nóng",
+    "lede": "Thay vì trần thịt tái trong nước dùng, thịt bò thái mỏng được đảo thật nhanh trên chảo mỡ nóng với tỏi, gừng và hành, rồi mới cho vào bát và chan nước. Cách làm này gắn với quán phở ông Nguyễn Trọng Thìn mở năm 1979 ở số 13 Lò Đúc, Hà Nội.",
+    "topics": [
+      {
+        "label": "thịt bò",
+        "body": "Lửa lớn, tay nhanh: miếng thịt săn mặt ngoài mà bên trong vẫn mềm, mang theo mùi tỏi và chút ngậy của chảo."
+      },
+      {
+        "label": "nước dùng",
+        "body": "Phần mỡ và hương tỏi từ chảo hòa vào nước dùng, nên bát tái lăn đậm và béo hơn bát phở tái thông thường."
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Ăn ngay khi bát vừa chan, lúc hương chảo còn rõ nhất."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở tái lăn: thịt bò xào phủ trên mặt nước dùng, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-ga": {
+    "name": "Phở gà",
+    "kicker": "Khi gà thay cho bò",
+    "lede": "Phở gà ra đời sau phở bò. Theo một số tư liệu, món này xuất hiện ở Hà Nội cuối thập niên 1930, khi có những ngày chợ không bán thịt bò. Từ một giải pháp tình thế, phở gà dần trở thành một dòng phở riêng.",
+    "topics": [
+      {
+        "label": "nước dùng",
+        "body": "Nước ninh từ xương gà thường trong và ngọt nhẹ hơn nước phở bò; hương quế hồi được nêm dè dặt hơn để giữ vị gà."
+      },
+      {
+        "label": "ăn kèm",
+        "body": "Thịt gà luộc xé hoặc thái miếng, rắc lá chanh thái chỉ và hành lá; nhiều người thêm chút chanh, ớt."
+      },
+      {
+        "label": "vùng đất",
+        "body": "Trên vùng cao Tráng Kìm, phở gà đen là một biến thể khác: gà nấu cùng tiêu rừng, thảo quả và mắc khén, ăn với bánh tráng tay."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở gà nước trong với thịt gà xé, hành và rau thơm, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-xao": {
+    "name": "Phở xào",
+    "kicker": "Bánh phở trên chảo lửa",
+    "lede": "Ở phở xào, bánh phở không được chan nước mà được đảo trên chảo nóng cùng thịt bò và rau, cho tới khi sợi bánh hơi xém cạnh và quyện lớp nước xốt sánh nhẹ.",
+    "topics": [
+      {
+        "label": "bánh phở",
+        "body": "Bánh cần đủ dai để không nát khi đảo; chút xém trên mặt sợi tạo nên hương chảo riêng của món."
+      },
+      {
+        "label": "thịt và rau",
+        "body": "Thịt bò thường được xào riêng cho vừa chín tới, cùng cải, cần tây hoặc hành tây, rồi mới trộn với bánh."
+      },
+      {
+        "label": "ký ức",
+        "body": "Lịch sử của phở xào ít được ghi chép. Món ăn sống chủ yếu trong ký ức của những hàng phở lâu năm ở phố cổ Hà Nội."
+      }
+    ],
+    "alt": {
+      "hero": "Đĩa phở xào bò với nấm, rau cải, cà rốt và hành tây, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-cuon": {
+    "name": "Phở cuốn",
+    "kicker": "Tấm bánh giữ nguyên để cuốn",
+    "lede": "Ở Ngũ Xã, bên hồ Trúc Bạch, người làm phở giữ nguyên tấm bánh chưa thái để cuốn lấy phần nhân. Từ một tấm bánh phở, người làm bếp tạo ra một món ăn cầm tay.",
+    "topics": [
+      {
+        "label": "bánh phở",
+        "body": "Bánh phải mềm và đủ dẻo để ôm lấy nhân mà không rách. Khi cắn một miếng, độ mềm của bánh là điều ta nhận ra trước tiên."
+      },
+      {
+        "label": "nhân",
+        "body": "Nhân thường gồm thịt bò xào, xà lách và rau thơm; món ăn kèm một bát nước chấm chua ngọt."
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Thử một miếng cuốn, rồi chấm nhẹ để vị nước chấm không lấn độ mềm của bánh."
+      }
+    ],
+    "alt": {
+      "hero": "Đĩa phở cuốn: những cuốn bánh phở trắng bọc thịt bò và xà lách, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-hai-san-ha-long": {
+    "name": "Phở hải sản Hạ Long",
+    "kicker": "Vị ngọt thanh của vùng vịnh",
+    "lede": "Bát phở hải sản Hạ Long của Chef Quân có tôm, mực, bề bề, lươn nạc và ngao hoa. Nền nước xương giữ vị phở quen; vị thanh của hải sản hiện ra dần khi ăn cùng bánh.",
+    "topics": [
+      {
+        "label": "cảm hứng",
+        "body": "Ý tưởng bắt đầu từ những bè nổi ở Cửa Vạn, nơi người dân chài gỡ hải sản khỏi lưới rồi thả vào nồi nước đang sôi: nước trong, chua dịu, thoảng mùi gừng và ngọt sâu."
+      },
+      {
+        "label": "nước dùng",
+        "body": "Cái khó là cân hai vị trong cùng một thìa: nước xương cho chiều sâu và vị quen, hải sản cho vị ngọt thanh. Nếu vị xương lấn cái thanh của ngao, người nấu cân lại hai phần."
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Nếm riêng một thìa nước dùng, rồi gắp bánh cùng miếng mực hay con tôm để cảm nhận hai vị hòa vào nhau."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở hải sản với tôm, bề bề và đậu phụ rán, rắc rau cần"
+    }
+  },
+  "pho-nam-dinh": {
+    "name": "Phở Nam Định",
+    "kicker": "Bánh Vân Cù, nước đậm",
+    "lede": "Nhắc đến phở Nam Định là nhắc đến những gia đình làm nghề và cách họ truyền lại kinh nghiệm qua từng mẻ bánh, từng nồi nước dùng. Mỗi bếp có cách nêm riêng.",
+    "topics": [
+      {
+        "label": "bánh phở",
+        "body": "Người làm bánh ở làng Vân Cù coi trọng độ mỏng, mềm và dai. Theo lời ông Vũ Văn Đê, bánh tráng chưa đạt có thể gãy, nát và làm đục nước."
+      },
+      {
+        "label": "nước dùng",
+        "body": "Cái trong của bát phở được giữ từ nồi nước dùng và từ cả mẻ bánh. Thử một miếng bánh cùng nước dùng để cảm nhận độ mềm và dư vị."
+      },
+      {
+        "label": "di sản",
+        "body": "Phở Hà Nội và Phở Nam Định là di sản văn hóa phi vật thể quốc gia."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở bò Nam Định trong bát sứ viền hoa lam, thịt bò, hành trần và rau mùi thái nhỏ, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-sai-gon": {
+    "name": "Phở Sài Gòn",
+    "kicker": "Bát phở theo khẩu vị người ăn",
+    "lede": "Phở theo chân người miền Bắc vào Nam, nhất là sau năm 1954, rồi đổi thay theo khẩu vị phương Nam: nước dùng ngọt đậm hơn, bàn ăn có thêm giá, rau thơm, tương đen và tương ớt.",
+    "topics": [
+      {
+        "label": "ăn kèm",
+        "body": "Húng quế, ngò gai, giá sống, chanh, ớt cùng hai loại tương được dọn sẵn để thực khách tự gia giảm."
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Nếm một thìa trước, rồi thử thêm một nhánh rau: người ăn cũng góp phần làm nên hương vị của bát phở trước mặt mình."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở bò Sài Gòn bên cạnh đĩa giá, rau húng và một chén tương đen, đặt trên khăn hoa đỏ"
+    }
+  },
+  "pho-chay": {
+    "name": "Phở chay",
+    "kicker": "Một khoảng lặng trong hành trình",
+    "lede": "Không có xương ninh, bát phở chay tìm vị ngọt từ rau củ và nấm, nhưng vẫn giữ hương gừng nướng, quế hồi để người ăn nhận ra đây là phở.",
+    "topics": [
+      {
+        "label": "nước dùng",
+        "body": "Vị ngọt đến từ rau củ nên vị thanh hiện ra chậm hơn. Hãy dành một chút thời gian để nhận ra hương của bát phở khi còn nóng và vị lưu lại sau mỗi thìa."
+      },
+      {
+        "label": "câu hỏi của người nấu",
+        "body": "Thìa nước dùng có thể thanh khi nếm riêng, nhưng đến lúc ăn cùng bánh, vị ấy còn đủ rõ để người ăn muốn gắp thêm một đũa không?"
+      },
+      {
+        "label": "cách thưởng thức",
+        "body": "Nếm riêng nước dùng trước, rồi thử một miếng bánh cùng phần ăn kèm trong bát."
+      }
+    ],
+    "alt": {
+      "hero": "Bát phở chay bên cạnh đĩa rau thơm, giá, chanh và chén tương"
+    }
+  }
+}

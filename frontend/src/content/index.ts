@@ -1,13 +1,18 @@
-export type { Asset, Dish, DishTag, Element, Lang, LonLat } from './types'
+export type { Asset, BowlPart, Element, Lang, LonLat, PhoStyle, Stop } from './types'
 export {
-  allDishes,
-  dishes,
-  dishesByProvince,
-  dishNumber,
+  BOWL_PARTS,
+  CODA_STYLE_ID,
   distanceKm,
   ELEMENT_TOKEN,
-  getDish,
-  SHOW_PROPOSED_DISHES,
-} from './dishes'
+  getStop,
+  getStyle,
+  stopOfStyle,
+  stops,
+  stopsByProvince,
+  styleNumber,
+  styles,
+  stylesAt,
+  stylesByPart,
+} from './pho'
 export { LangText } from './LangText'
-export { useDishText, type DishText, type DishTopic } from './useDishText'
+export { type StopText, type StyleText, type StyleTopic, useStopText, useStyleText } from './useContentText'

@@ -1,0 +1,32 @@
+{
+  "ha-giang": {
+    "name": "Hà Giang",
+    "place": "Tráng Kìm, Hà Giang — nay thuộc tỉnh Tuyên Quang",
+    "kicker": "Nơi bánh phở vẫn được tráng bằng tay",
+    "lede": "Hành trình bắt đầu từ tấm bánh, phần đầu tiên của bát phở."
+  },
+  "ha-noi": {
+    "name": "Hà Nội",
+    "place": "Hà Nội",
+    "kicker": "Một thành phố, năm cách ăn phở",
+    "lede": "Từ nồi nước dùng trong đến chảo tái lăn, đĩa phở xào và cuốn phở bên hồ: ở Hà Nội, mỗi phần của bát phở đều có người làm khác đi."
+  },
+  "ha-long": {
+    "name": "Hạ Long",
+    "place": "Hạ Long, Quảng Ninh",
+    "kicker": "Phở gặp vị biển",
+    "lede": "Giữa cái ngọt và cái thơm của vùng vịnh, điều gì khiến người ăn vẫn nhận ra đây là phở?"
+  },
+  "nam-dinh": {
+    "name": "Nam Định",
+    "place": "Nam Định — nay thuộc tỉnh Ninh Bình",
+    "kicker": "Quê của những người giữ nghề",
+    "lede": "Ở đây, bánh phở và nước dùng được truyền qua nhiều thế hệ."
+  },
+  "sai-gon": {
+    "name": "Sài Gòn",
+    "place": "TP. Hồ Chí Minh",
+    "kicker": "Phở đi về phương Nam",
+    "lede": "Hơn một nghìn cây số từ Hà Nội, bát phở đổi thay theo người ăn."
+  }
+}

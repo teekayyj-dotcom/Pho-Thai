@@ -7,8 +7,8 @@ declare global {
    * Editorial namespaces (src/content/locales/{lng}/{ns}.json) register their key shape here by
    * declaration merging, from the content workstream's own .d.ts, e.g.:
    *
-   *   import type dishes from '@/content/locales/en/dishes.json'
-   *   declare global { interface PhoContentResources { dishes: typeof dishes } }
+   *   import type styles from '@/content/locales/en/styles.json'
+   *   declare global { interface PhoContentResources { styles: typeof styles } }
    *
    * Until a namespace is registered, `useTranslation('<ns>')` will not type-check.
    */

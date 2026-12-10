@@ -11,8 +11,8 @@ import { useJourney } from './JourneyContext'
 interface Beat {
   el: HTMLElement
   kind: 'intro' | 'chapter' | 'overview' | 'finale'
-  dishId: string | null
-  /** Position along the dish sequence: chapter i → i, Huế → Pleiku overview → i + 0.5. */
+  stopId: string | null
+  /** Position along the stop sequence: chapter i → i, the sea overview → i + 0.5. */
   dishFloat: number
   lat: number
   state: CameraState
@@ -33,7 +33,7 @@ const sineInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2
 export function JourneyDriver() {
   const { frame } = useMapContext()
   const cam = useMapCamera()
-  const { containerRef, stageRef, trailRef, railMarkerRef, railReadoutRef, setActiveDishId } = useJourney()
+  const { containerRef, stageRef, trailRef, railMarkerRef, railReadoutRef, setActiveStopId } = useJourney()
   const { t } = useTranslation('map')
   const activeRef = useRef<string | null>(null)
 
@@ -48,13 +48,14 @@ export function JourneyDriver() {
       const stateFor = (el: HTMLElement): CameraState => {
         const kind = el.dataset.beatKind
         if (kind === 'chapter') {
-          const dish = chapters.find((d) => d.id === el.dataset.dishId)
-          return dish ? cam.frameProvinces([dish.provinceCode]) : cam.home()
+          const stop = chapters.find((d) => d.id === el.dataset.stopId)
+          return stop ? cam.frameProvinces([stop.provinceCode]) : cam.home()
         }
         if (kind === 'overview') {
           const from = chapters.find((d) => d.id === el.dataset.fromId)
           const to = chapters.find((d) => d.id === el.dataset.toId)
-          const b = cam.provinceBounds([from?.provinceCode ?? '46', to?.provinceCode ?? '52'])
+          const codes = [from?.provinceCode, to?.provinceCode].filter((c): c is string => c !== undefined)
+          const b = codes.length ? cam.provinceBounds(codes) : null
           const all = b ? [b, ...archBounds] : archBounds
           return cam.frameBounds(
             [
@@ -70,7 +71,7 @@ export function JourneyDriver() {
       const beats: Beat[] = Array.from(container.querySelectorAll<HTMLElement>('[data-beat]')).map((el) => ({
         el,
         kind: (el.dataset.beatKind ?? 'chapter') as Beat['kind'],
-        dishId: el.dataset.beatKind === 'chapter' ? (el.dataset.dishId ?? null) : null,
+        stopId: el.dataset.beatKind === 'chapter' ? (el.dataset.stopId ?? null) : null,
         dishFloat: Number(el.dataset.dishFloat ?? 0),
         lat: Number(el.dataset.lat ?? LAT_NORTH),
         state: stateFor(el),
@@ -117,10 +118,10 @@ export function JourneyDriver() {
       }
 
       const setActive = (f: number) => {
-        const id = beats[Math.round(f)]?.dishId ?? null
+        const id = beats[Math.round(f)]?.stopId ?? null
         if (id !== activeRef.current) {
           activeRef.current = id
-          setActiveDishId(id)
+          setActiveStopId(id)
         }
       }
       const setRail = (lat: number) => {

@@ -29,7 +29,7 @@ function sCurve(a: Pt, b: Pt, bend: number): Pt[] {
 }
 
 /**
- * The steam trail drawn between consecutive dish anchors (camera layer, base coordinates).
+ * The steam trail drawn between consecutive stop anchors (camera layer, base coordinates).
  * The journey driver draws each segment with DrawSVG on scroll and fades older segments to 15 %.
  */
 export function SteamTrail() {

@@ -9,7 +9,6 @@
   "hoangSaA11y": "Quần đảo Hoàng Sa, thuộc thành phố Đà Nẵng, Việt Nam",
   "truongSaA11y": "Quần đảo Trường Sa, thuộc tỉnh Khánh Hòa, Việt Nam",
   "provinceIncludes": "{{name}}, bao gồm {{archipelago}}",
-  "provinceWithDishes": "{{name}} — {{dishes}}",
   "loading": "Đang tải bản đồ…",
   "error": "Không tải được bản đồ. Danh sách các món phở ở bên dưới.",
   "keyboardHint": "Dùng phím mũi tên để di chuyển giữa các tỉnh, Enter để chọn, Esc để bỏ chọn.",
@@ -22,28 +21,31 @@
   "explore": {
     "eyebrow": "Khám phá",
     "title": "Dạo quanh bản đồ",
-    "intro": "Chọn bất kỳ tỉnh, thành nào trong 34 tỉnh, thành. Những nơi phủ sắc vàng có món phở được giới thiệu.",
-    "listTitle": "Các món phở",
+    "intro": "Chọn bất kỳ tỉnh, thành nào trong 34 tỉnh, thành. Những nơi tô vàng là các chặng của hành trình.",
+    "listTitle": "Mười loại phở",
     "panelTitle": "Thông tin tỉnh, thành",
-    "prompt": "Chọn một tỉnh trên bản đồ, hoặc một món phở trong danh sách.",
+    "prompt": "Chọn một tỉnh trên bản đồ, hoặc một loại phở trong danh sách.",
     "noDish": "Chưa có món phở được giới thiệu ở đây.",
     "close": "Đóng",
     "clear": "Bỏ chọn",
-    "readChapter": "Đọc chương này"
+    "readChapter": "Đọc trang này"
   },
   "journey": {
     "eyebrow": "Hành trình",
     "title": "Theo làn hơi, từ Bắc vào Nam",
-    "intro": "Cuộn xuống để theo làn hơi đi từ bát phở này sang bát phở khác.",
-    "chapterNumber": "Số {{n}}",
+    "intro": "Mười loại phở, mỗi loại làm khác đi một phần của bát. Cuộn để theo làn hơi từ Bắc vào Nam; ở mỗi chặng, một trang mới mở ra.",
     "chapters": "Các chương",
     "transit": "{{from}} → {{to}}",
     "transitNote": "Làn hơi trôi tiếp",
     "transitSea": "Qua Biển Đông, ngang Hoàng Sa và Trường Sa",
     "km": "km",
-    "proposed": "Đề xuất — chờ xác nhận",
     "element": "Hành",
-    "latitude": "{{value}}° Bắc"
+    "latitude": "{{value}}° Bắc",
+    "stopNumber": "Chặng {{n}}",
+    "styleNumber": "Số {{n}}",
+    "stylesHere": "Đọc tại chặng này",
+    "partsTitle": "Ba phần của một bát phở",
+    "codaNote": "Nhìn lại cả đất nước, thêm một bát phở cuối cùng."
   },
   "heritage": {
     "nationalIch": "Di sản văn hóa phi vật thể quốc gia"
@@ -91,5 +93,20 @@
     "91": "An Giang",
     "92": "Cần Thơ",
     "96": "Cà Mau"
-  }
+  },
+  "parts": {
+    "nuoc-dung": {
+      "name": "Nước dùng",
+      "body": "Xương hoặc rau củ, lửa đều tay, gừng nướng và hoa hồi."
+    },
+    "an-kem": {
+      "name": "Thịt & ăn kèm",
+      "body": "Phần đặt lên trên bánh: thịt bò, thịt gà, hải sản vùng vịnh."
+    },
+    "banh-pho": {
+      "name": "Bánh phở",
+      "body": "Tráng, hấp, thái sợi, cuốn hay đảo trên chảo."
+    }
+  },
+  "provinceWithStyles": "{{name}} — {{styles}}"
 }

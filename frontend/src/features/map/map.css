@@ -129,9 +129,6 @@
 .vn-map .inset-frame[data-state='active'] {
   stroke-width: 1.6px;
 }
-.vn-map .corner-insets {
-  transition: opacity 0.5s ease;
-}
 
 .vn-map .map-label {
   font-size: 11px;
@@ -182,10 +179,6 @@
 .vn-map .geo-inset,
 .vn-map .arch-label {
   transition: opacity 0.4s ease;
-}
-.vn-map[data-corner='on'] .geo-inset,
-.vn-map[data-corner='on'] .arch-label {
-  opacity: 0;
 }
 .vn-map[data-layout='portrait'] .sea-label {
   font-size: 11px;

@@ -64,7 +64,7 @@ export async function chooseLanguage(lng: AppLanguage): Promise<void> {
 
 /* ------------------------------------------------------------------------------------------------
  * Editorial namespaces: src/content/locales/{lng}/{namespace}.json (owned by the content workstream).
- * Each file becomes a namespace named after the file (dishes.json → 'dishes'), loaded lazily per
+ * Each file becomes a namespace named after the file (styles.json → 'styles'), loaded lazily per
  * language through a tiny i18next backend. The UI namespace ('translation') stays bundled.
  * ---------------------------------------------------------------------------------------------- */
 const contentLoaders = import.meta.glob<Record<string, unknown>>('../content/locales/*/*.json', {

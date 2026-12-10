@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
 import { Dewdrop } from '@/features/steam'
-import { dishesByProvince, type LonLat } from '@/content'
+import { type LonLat, stopsByProvince } from '@/content'
 import { useResizeObserver } from '@/hooks/useResizeObserver'
 import { useGSAP } from '@/lib/gsap'
 import { prefersReducedMotion } from '@/lib/motion'
@@ -26,7 +26,7 @@ import { stripLangTags } from '@/lib/text'
 
 import { type FocusInsets, MapCamera } from './camera'
 import { type ArchipelagoId, loadGeo } from './geo'
-import { ARCHIPELAGO_PARENT, type Bounds, computeFrame, cornerInsetBoxes, fitInset } from './layout'
+import { ARCHIPELAGO_PARENT, computeFrame } from './layout'
 import { MapContext, type MapContextValue, type MapMode } from './MapContext'
 
 export interface MapPin {
@@ -51,8 +51,6 @@ export interface VietnamMapProps {
   onSelect?: (code: string | null) => void
   /** Part of the stage the camera frames into (e.g. not under a chapter panel). */
   focusInsets?: FocusInsets
-  /** Where the corner insets sit (px from the top/right of the stage), e.g. below a fixed header. */
-  hudInsets?: { top: number; right: number }
   /** Rendered inside the camera group (base coordinates), above provinces. */
   cameraLayer?: ReactNode
   /** Rendered inside the map context (drivers, HTML overlays). */
@@ -79,19 +77,17 @@ export default function VietnamMapImpl({
   selectedCode = null,
   onSelect,
   focusInsets,
-  hudInsets,
   cameraLayer,
   children,
   className,
 }: VietnamMapProps) {
   const geo = use(loadGeo())
-  const { t } = useTranslation(['map', 'dishes'])
+  const { t } = useTranslation(['map', 'styles'])
   const uid = useId().replace(/:/g, '')
   const ids = { title: `${uid}-title`, desc: `${uid}-desc`, sea: `${uid}-sea`, halo: `${uid}-halo` }
 
   const rootRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<SVGGElement>(null)
-  const cornerRef = useRef<SVGGElement>(null)
   const tooltipRef = useRef<HTMLDivElement>(null)
   const pathRefs = useRef(new Map<string, SVGPathElement>())
 
@@ -104,19 +100,18 @@ export default function VietnamMapImpl({
   )
 
   const interactive = mode === 'explore'
-  const hud = hudInsets ?? { top: 12, right: 12 }
 
   /* ---------- labels ---------- */
   const archLabel = (id: ArchipelagoId, k: keyof Archive[ArchipelagoId]) => t(`map:${ARCH_KEYS[id][k]}`)
   const provinceName = (code: string) => t(`map:provinces.${code}` as 'map:provinces.01')
-  const dishNames = (code: string) =>
-    (dishesByProvince.get(code) ?? []).map((d) => t(`dishes:${d.id}.name` as 'dishes:pho-ha-noi.name'))
+  const styleNames = (code: string) =>
+    (stopsByProvince.get(code) ?? []).flatMap((s) => s.styleIds.map((id) => t(`styles:${id}.name` as 'styles:pho-ha-noi.name')))
   const provinceLabel = (code: string) => {
     let name = provinceName(code)
     const arch = (Object.keys(ARCHIPELAGO_PARENT) as ArchipelagoId[]).find((a) => ARCHIPELAGO_PARENT[a] === code)
     if (arch) name = t('map:provinceIncludes', { name, archipelago: archLabel(arch, 'name') })
-    const dishes = dishNames(code)
-    return dishes.length ? t('map:provinceWithDishes', { name, dishes: dishes.join(', ') }) : name
+    const styles = styleNames(code)
+    return styles.length ? t('map:provinceWithStyles', { name, styles: styles.join(', ') }) : name
   }
 
   /* ---------- keyboard order: north → south ---------- */
@@ -133,12 +128,6 @@ export default function VietnamMapImpl({
   const [focusCode, setFocusCode] = useState<string | null>(null)
   const tipCode = hoverCode ?? focusCode
 
-  /* ---------- corner insets (shown whenever the archipelagos leave the frame) ---------- */
-  const corner = useMemo(() => {
-    const boxes = cornerInsetBoxes(frame.width, hud.top, hud.right)
-    return geo.archipelagos.map((f) => ({ id: f.id, ...boxes[f.id], ...fitInset(f, boxes[f.id], 6) }))
-  }, [geo, frame.width, hud.top, hud.right])
-
   /* ---------- camera wiring ---------- */
   const camera = useMemo(
     () => new MapCamera({ width: frame.width, height: frame.height, insets: focusInsets, fullBounds: frame.fullBounds }),
@@ -153,7 +142,6 @@ export default function VietnamMapImpl({
 
   // Screen-space overlay (labels, pins, halos) follows the camera at a constant size.
   useLayoutEffect(() => {
-    const archBounds = frame.archipelagos.map((a) => a.bounds)
     return camera.subscribe((tr) => {
       const overlay = overlayRef.current
       if (overlay) {
@@ -165,21 +153,6 @@ export default function VietnamMapImpl({
           if (r0) el.firstElementChild?.setAttribute('r', Math.min(Math.max(Number(r0) * tr.k, 12), 110).toFixed(1))
         }
       }
-      // Hoàng Sa / Trường Sa must stay visible: if either leaves the stage, show the corner insets.
-      const out = archBounds.some(
-        ([[x0, y0], [x1, y1]]: Bounds) =>
-          x0 * tr.k + tr.x < 0 ||
-          y0 * tr.k + tr.y < 0 ||
-          x1 * tr.k + tr.x > frame.width ||
-          y1 * tr.k + tr.y > frame.height,
-      )
-      const cornerEl = cornerRef.current
-      if (cornerEl) {
-        cornerEl.style.opacity = out ? '1' : '0'
-        cornerEl.setAttribute('aria-hidden', out ? 'false' : 'true')
-      }
-      // Avoid duplicates: while the corner insets show, hide the in-map insets and archipelago labels.
-      rootRef.current?.setAttribute('data-corner', out ? 'on' : 'off')
     })
   }, [camera, frame])
 
@@ -484,24 +457,6 @@ export default function VietnamMapImpl({
                 })}
               </g>
 
-              {/* Corner insets: Hoàng Sa & Trường Sa stay on screen at every zoom level */}
-              <g ref={cornerRef} className="corner-insets" style={{ opacity: 0 }} aria-hidden="true">
-                {corner.map((c) => (
-                  <g key={c.id} role="img" aria-label={archLabel(c.id, 'a11y')}>
-                    <rect
-                      className="inset-frame"
-                      x={c.x}
-                      y={c.y}
-                      width={c.w}
-                      height={c.h}
-                      rx={3}
-                      data-state={archState(c.id).active ? 'active' : undefined}
-                    />
-                    <path className="archipelago" d={c.d} data-state={archState(c.id).active ? 'active' : undefined} />
-                    <g transform={`translate(${c.x + 6} ${c.labelY + 6})`}>{archLabelGroup(c.id, 'start')}</g>
-                  </g>
-                ))}
-              </g>
             </svg>
 
             {interactive ? (
@@ -518,7 +473,7 @@ export default function VietnamMapImpl({
                       <span className="block font-semibold" lang="vi">
                         {provinceName(tipCode)}
                       </span>
-                      {dishNames(tipCode).map((n) => (
+                      {styleNames(tipCode).map((n) => (
                         <span key={n} className="block text-ink-soft" lang="vi">
                           {n}
                         </span>
